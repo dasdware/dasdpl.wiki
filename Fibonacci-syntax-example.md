@@ -1,5 +1,3 @@
-# Fibonacci syntax example #
-
 ## Recursive ##
 
     fibonacci: (n: Number) ->
