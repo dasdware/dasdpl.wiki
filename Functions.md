@@ -5,7 +5,7 @@ For example, the function
 
     (x: Number, y: Number) -> x + y
 
-yields the sum of its arguments.At this point, the function is anonymous and can be referred to only via the last evaluation result expression `#`. But it can be bound to a symbol using the let command:
+yields the sum of its arguments. At this point, the function is anonymous and can be referred to only via the last evaluation result expression `#`. But it can be bound to a symbol using the let command:
 
     sum: (x: Number, y: Number) -> x + y
 
