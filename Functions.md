@@ -1,4 +1,4 @@
-# Function bascis #
+## Function bascis ##
 A function is a parameterized expression that can yield different values for different parameters.
 
 For example, the function
@@ -9,14 +9,14 @@ yields the sum of its arguments. At this point, the function is anonymous and ca
 
     sum: (x: Number, y: Number) -> x + y
 
-# Calling functions #
+## Calling functions ##
 
 Once a function is bound to a symbol, it can be called:
 
     sum(1, 2) // yields 3
     result: sum(1, 2) // binds Number<3> to Symbol<result>
 
-# Applying functions partially (currying) #
+## Applying functions partially (currying) ##
 
 If not all arguments are given to a function call, the expression yields a function which retrieves the remaining parameters:
 
