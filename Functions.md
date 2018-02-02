@@ -27,3 +27,9 @@ The placeholder `_` can be used to bind arguments other than the first.
 
     add2: sum(_, 2) // yields Function<(Number) -> Number> 
     add2: (x) -> sum(x, 2) // is the same as above
+
+## Generalizing functions ##
+
+Functions can be generalized by varying argument types:
+
+    if: <T>(Boolean, T, T) -> T
