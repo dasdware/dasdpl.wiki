@@ -32,4 +32,5 @@ The placeholder `_` can be used to bind arguments other than the first.
 
 Functions can be generalized by varying argument types:
 
-    if: <T>(Boolean, T, T) -> T
+    if: <T>(Boolean, T, T) -> T // Can be called as long as arguments #2 und #3 are of the same type
+                                // Result will be of that one type, too
