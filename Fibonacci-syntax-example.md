@@ -20,3 +20,8 @@
 		result = functor(n, result);
 	}
 	return result;
+
+## If syntax ##
+
+    Function<<T>(Boolean, T, T) -> T>
+    Function<(Boolean, Number, Number) -> Number>
