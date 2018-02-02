@@ -11,3 +11,12 @@
         (n0, acc)
           -> if(n0 < 2, acc, [acc[1], acc[0] + acc[1]])
       )[1]
+
+## Reduce syntax ##
+    reduce: <T, A>(#self: Sequence<T>, initial: A, functor: (n: T, acc: A) -> A) -> A;
+
+	let result = initial;
+	for (const n of #self) {
+		result = functor(n, result);
+	}
+	return result;
