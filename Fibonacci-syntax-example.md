@@ -1,7 +1,7 @@
 ## Recursive ##
 
     fibonacci: (n: Number) ->
-      if(n < 2, 1, fibonacci(n - 1) + fibonacci(n - 2))
+      if(n < 2, 1, #recurse(n - 1) + #recurse(n - 2))
 
 ## Iterative ##
 
