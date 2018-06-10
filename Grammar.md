@@ -1,8 +1,8 @@
 ```ebnf    
-Expression     ::= _Equality
+Expression     ::= Equality
 
-_Equality      ::= _Comparison ( ( '<>' | '=' ) _Comparison )*
-_Comparison    ::= Addition ( ( ">" | ">=" | "<" | "<=" ) Addition )* 
+Equality      ::= Comparison ( ( '!=' | '==' ) Comparison )*
+Comparison    ::= Addition ( ( ">" | ">=" | "<" | "<=" ) Addition )* 
 
 Addition       ::= Multiplication ( ( "-" | "+" ) Multiplication )*
 Multiplication ::= _Unary ( ( "/" | "*" ) _Unary )*
@@ -11,16 +11,15 @@ _Unary         ::= ( '!' | '-' )* Primary
 /** Feature: String data type
 				   | STRING 
 */
-/** Feature: Boolean data type
-				   | "false"
-                       | "true"
-    */
+
 Primary        ::= Number
+                 | Boolean
                  | Identifier
                  | FunctionCall
                  | "(" Expression ")"    
 
 Number         ::= [0-9]+('.'[0-9]+)?
+Boolean        ::= "true" | "false"
 Identifier     ::= [a-zA-Z_][0-9a-zA-Z_]*
 FunctionCall   ::= Identifier "(" ( ")" | Expression ( ',' Expression )* ")" ) 
 ```
