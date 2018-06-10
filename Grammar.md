@@ -1,14 +1,12 @@
 ```ebnf    
-Expression     ::= Addition       
+Expression     ::= _Equality
 
-/** Next features: comparisons (need boolean data type 
-Equality       ::= Comparison ( ( '<>' | '=' ) Comparison )*
-Comparison     ::= Addition ( ( ">" | ">=" | "<" | "<=" ) Addition )* 
-*/
+_Equality      ::= _Comparison ( ( '<>' | '=' ) _Comparison )*
+_Comparison    ::= Addition ( ( ">" | ">=" | "<" | "<=" ) Addition )* 
 
 Addition       ::= Multiplication ( ( "-" | "+" ) Multiplication )*
-Multiplication ::= Unary ( ( "/" | "*" ) Unary )*
-Unary          ::= ( "!" | "-" ) Unary | Primary
+Multiplication ::= _Unary ( ( "/" | "*" ) _Unary )*
+_Unary         ::= ( '!' | '-' )* Primary
 
 /** Feature: String data type
 				   | STRING 
@@ -17,11 +15,14 @@ Unary          ::= ( "!" | "-" ) Unary | Primary
 				   | "false"
                        | "true"
     */
-    
-FunctionCall ::= "IDENTIFIER" "(" ( ")" | Expression ( ',' Expression )* ")" ) 
-    
-Primary        ::= "NUMBER"
-                 | "IDENTIFIER"
+Primary        ::= Number
+                 | Identifier
                  | FunctionCall
                  | "(" Expression ")"    
+
+Number         ::= [0-9]+('.'[0-9]+)?
+Identifier     ::= [a-zA-Z_][0-9a-zA-Z_]*
+FunctionCall   ::= Identifier "(" ( ")" | Expression ( ',' Expression )* ")" ) 
 ```
+
+**Note**: Rules starting with `_` are not implemented yet. Instead, the grammar currently takes a shortcut through them to the next implemented rule.
