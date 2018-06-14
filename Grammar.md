@@ -1,4 +1,12 @@
 ```ebnf 
+Command ::= ExitCommand | SymbolsCommand | ExplainCommand | LetCommand | ExpressionCommand
+
+ExitCommand ::= "#exit"
+SymbolsCommand ::= "#symbols"
+ExplainCommand ::= "#explain" FunctionOrExpression
+LetCommand ::= Identifier ":" FunctionOrExpression
+ExpressionCommand ::= FunctionOrExpression
+
 FunctionOrExpression ::= Expression | Function
 
 Expression ::= Equality
@@ -19,7 +27,7 @@ Primary ::= Number | Boolean | Identifier | FunctionCall | "(" Expression ")"
 Number         ::= [0-9]+('.'[0-9]+)?
 Boolean        ::= "true" | "false"
 Identifier     ::= [a-zA-Z_][0-9a-zA-Z_]*
-FunctionCall   ::= Identifier "(" ( ")" | Expression ( ',' Expression )* ")" )
+FunctionCall   ::= Identifier "(" ( ")" | FunctionOrExpression ( ',' FunctionOrExpression )* ")" )
 
 Function      ::= "(" (Parameter ("," Parameter)* )? ")" "->" Expression
 
